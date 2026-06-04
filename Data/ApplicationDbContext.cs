@@ -11,5 +11,6 @@ namespace WebApplication1.Data
         }
 
         public DbSet<Game> Games { get; set; }
+        public DbSet<User> Users { get; set; }
     }
 }
