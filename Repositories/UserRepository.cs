@@ -13,12 +13,13 @@ namespace WebApplication1.Repositories
             _context = context;
         }
 
-        public void Create(User user)
+        public async Task Create(User user)
         {
-            throw new NotImplementedException();
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
             throw new NotImplementedException();
         }
@@ -33,7 +34,7 @@ namespace WebApplication1.Repositories
             throw new NotImplementedException();
         }
 
-        public void Update(User user)
+        public async Task Update(User user)
         {
             throw new NotImplementedException();
         }

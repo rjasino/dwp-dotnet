@@ -1,4 +1,5 @@
 ﻿using WebApplication1.DTOs;
+using WebApplication1.Models;
 using WebApplication1.Repositories;
 
 namespace WebApplication1.Services
@@ -12,9 +13,20 @@ namespace WebApplication1.Services
             _repo = repo;
         }
 
-        public Task<UserDto> CreateUser(CreateUserDto user)
+        public async Task CreateUser(CreateUserDto user)
         {
-            throw new NotImplementedException();
+            var userEntity = new User
+            {
+                Username = user.Username,
+                Email = user.Email,
+                Password = user.Password,
+                LastName = user.LastName,
+                FirstName = user.FirstName,
+                DateOfBirth = user.DateOfBirth,
+                ContactNumber = user.ContactNumber
+            };
+            
+            await _repo.Create(userEntity);    
         }
 
         public void DeleteUser(int id)

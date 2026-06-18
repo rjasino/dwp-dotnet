@@ -7,3 +7,14 @@ Accept: application/json
 
 GET {{WebApplication1_HostAddress}}/api/user
 Accept: application/json
+
+###
+POST {{WebApplication1_HostAddress}}/api/user
+Content-Type: application/json
+Accept: application/json
+
+{
+  "UserName": "das",
+  "Email": "dsa",
+  "Password": "sdsada"
+}

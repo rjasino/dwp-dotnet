@@ -28,5 +28,12 @@ namespace WebApplication1.Controllers
             var users = await _service.GetAll();
             return Ok(users);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> CreateUser([FromBody]CreateUserDto dto)
+        {
+            await _service.CreateUser(dto);
+            return Created();
+        }
     }
 }
