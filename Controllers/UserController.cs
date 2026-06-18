@@ -15,11 +15,18 @@ namespace WebApplication1.Controllers
             _service = service;
         }
 
-        [HttpGet]
+        [HttpGet("{id}")]
         public async Task<ActionResult<UserDto>> GetById(int id)
         {
             var user = await _service.GetById(id);
             return Ok(user);
+        }
+        
+        [HttpGet]
+        public async Task<ActionResult<List<UserDto>>> GetAll()
+        {
+            var users = await _service.GetAll();
+            return Ok(users);
         }
     }
 }
