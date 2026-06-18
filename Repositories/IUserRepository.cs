@@ -8,6 +8,6 @@ namespace WebApplication1.Repositories
         Task<User?> GetById(int id);
         Task Create(User user);
         Task Update(User user);
-        Task Delete(int id);
+        Task Delete(User user);
     }
 }

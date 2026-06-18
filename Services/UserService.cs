@@ -29,9 +29,12 @@ namespace WebApplication1.Services
             await _repo.Create(userEntity);    
         }
 
-        public void DeleteUser(int id)
+        public async Task DeleteUser(int id)
         {
-            throw new NotImplementedException();
+            var user = await _repo.GetById(id);
+            if (user == null)
+                throw new Exception($"User with id {id} not found");
+            await _repo.Delete(user);
         }
 
         public async Task<List<UserDto>> GetAll()
@@ -49,14 +52,36 @@ namespace WebApplication1.Services
             }).ToList();
         }
 
-        public Task<UserDto> GetById(int id)
+        public async Task<UserDto> GetById(int id)
         {
-            throw new NotImplementedException();
+            var results = await _repo.GetById(id);
+            results = results ?? throw new Exception($"User with id {id} not found");
+            return new UserDto
+            {
+                Id = results.Id,
+                Username = results.Username,
+                Email = results.Email,
+                LastName = results.LastName,
+                FirstName = results.FirstName,
+                DateOfBirth = results.DateOfBirth,
+                ContactNumber = results.ContactNumber
+            };
         }
 
-        public Task<UserDto> UpdateUser(int id, UpdateUserDto user)
+        public async Task UpdateUser(UpdateUserDto user)
         {
-            throw new NotImplementedException();
+            var userEntity = new User
+            {
+                Id = user.Id,
+                Username = user.Username,
+                Email = user.Email,
+                Password = user.Password,
+                LastName = user.LastName,
+                FirstName = user.FirstName,
+                DateOfBirth = user.DateOfBirth,
+                ContactNumber = user.ContactNumber
+            };
+            await _repo.Update(userEntity);
         }
     }
 }

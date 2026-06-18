@@ -9,6 +9,10 @@ GET {{WebApplication1_HostAddress}}/api/user
 Accept: application/json
 
 ###
+GET {{WebApplication1_HostAddress}}/api/user/2
+Accept: application/json
+
+###
 POST {{WebApplication1_HostAddress}}/api/user
 Content-Type: application/json
 Accept: application/json
@@ -18,3 +22,20 @@ Accept: application/json
   "Email": "dsa",
   "Password": "sdsada"
 }
+
+###
+PUT {{WebApplication1_HostAddress}}/api/user/2
+Content-Type: application/json
+Accept: application/json
+
+{
+  "UserName": "arohbi",
+  "Email": "arohbi@gmail.com",
+  "Password": "password",
+  "LastName": "Asino",
+  "FirstName": "Roberto"
+}
+
+###
+DELETE {{WebApplication1_HostAddress}}/api/user/1
+Accept: application/json

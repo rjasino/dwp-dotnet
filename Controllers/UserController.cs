@@ -35,5 +35,20 @@ namespace WebApplication1.Controllers
             await _service.CreateUser(dto);
             return Created();
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdateUser(int id, [FromBody] UpdateUserDto dto)
+        {
+            dto.Id = id;
+            await _service.UpdateUser(dto);
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteUser(int id)
+        {
+            await _service.DeleteUser(id);
+            return NoContent();
+        }
     }
 }
