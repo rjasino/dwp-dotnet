@@ -1,0 +1,30 @@
+.card {
+  width: 300px;
+  margin: 10px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.group-field {
+  display: flex;
+  padding: 10px;
+  text-align: left;
+}
+.group-field label {
+  flex: 1;
+}
+.group-field input {
+  flex: 2;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
