@@ -100,6 +100,18 @@ This project currently has **no test projects or test frameworks**. If adding te
 - Collections: initialize with `[]` (C# 12 collection expression)
 - Use data annotations: `[Column]`, `[MaxLength]`, `[EmailAddress]`, `[Phone]`
 
+**Migration (EF Code-First):**
+
+- Use the following command when dealing with migration
+
+```powershell
+add-migration <name_of_migration>
+
+update-database
+
+remove-migration <name_of_migration>
+```
+
 **DTOs:**
 
 - Suffix: `XxxDto`, `CreateXxxDto`, `UpdateXxxDto`

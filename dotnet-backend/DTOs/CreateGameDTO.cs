@@ -15,5 +15,9 @@ namespace WebApplication1.DTOs
         public int ReleaseYear { get; set; }
         [Required(ErrorMessage = "Game Type is required.")]
         public required string GameType { get; set; }
+
+        public List<string>? Artworks { get; set; }
+        public List<string>? Platforms { get; set; }
+        public List<string>? Genre { get; set; }
     }
 }

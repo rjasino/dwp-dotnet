@@ -8,6 +8,7 @@
             Platforms = [];
             Genre = [];
         }
+        public int Id { get; set; }
         public List<string> Artworks { get; set; }
         public required string GameType { get; set; }
         public required string Title { get; set; }
